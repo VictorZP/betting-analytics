@@ -1,0 +1,24 @@
+import express from 'express';
+import { notionService } from '../services/notionService.js';
+
+const router = express.Router();
+
+router.post('/tournaments', async (req, res) => {
+  try {
+    const tournament = await notionService.createTournament(req.body);
+    res.json(tournament);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+router.get('/tournaments', async (req, res) => {
+  try {
+    const tournaments = await notionService.getTournaments();
+    res.json(tournaments);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+export default router;

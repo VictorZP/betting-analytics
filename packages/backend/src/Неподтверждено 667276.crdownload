@@ -1,0 +1,36 @@
+const express = require('express');
+const { Client } = require('@notionhq/client');
+require('dotenv').config();
+
+const app = express();
+app.use(express.json());
+
+// Инициализация Notion клиента
+const notion = new Client({
+  auth: process.env.NOTION_TOKEN,
+});
+
+// Тестовый эндпоинт
+app.get('/', (req, res) => {
+  res.json({ message: 'Betting Analytics API работает!' });
+});
+
+// Пример эндпоинта для работы с Notion
+app.get('/notion-test', async (req, res) => {
+  try {
+    // Здесь будет ваш код для работы с Notion API
+    // Например, получение данных из базы данных:
+    const response = await notion.databases.query({
+      database_id: process.env.NOTION_DATABASE_ID,
+    });
+    res.json(response);
+  } catch (error) {
+    console.error('Ошибка при работе с Notion API:', error);
+    res.status(500).json({ error: 'Внутренняя ошибка сервера' });
+  }
+});
+
+const PORT = process.env.PORT || 3001;
+app.listen(PORT, () => {
+  console.log(`Сервер запущен на порту ${PORT}`);
+});

@@ -1,0 +1,56 @@
+import { notionClient } from '../config/notion.js';
+
+export class NotionService {
+  async createTournament(data) {
+    try {
+      const response = await notionClient.pages.create({
+        parent: {
+          database_id: process.env.NOTION_DATABASE_ID,
+        },
+        properties: {
+          Name: {
+            title: [
+              {
+                text: {
+                  content: data.name,
+                },
+              },
+            ],
+          },
+          Sport: {
+            rich_text: [
+              {
+                text: {
+                  content: data.sport,
+                },
+              },
+            ],
+          },
+          Status: {
+            select: {
+              name: data.status || 'Active',
+            },
+          },
+        },
+      });
+      return response;
+    } catch (error) {
+      console.error('Error creating tournament in Notion:', error);
+      throw error;
+    }
+  }
+
+  async getTournaments() {
+    try {
+      const response = await notionClient.databases.query({
+        database_id: process.env.NOTION_DATABASE_ID,
+      });
+      return response.results;
+    } catch (error) {
+      console.error('Error fetching tournaments from Notion:', error);
+      throw error;
+    }
+  }
+}
+
+export const notionService = new NotionService();

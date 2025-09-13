@@ -1,0 +1,18 @@
+# env
+.env
+.env.*
+*.env
+**/.env
+
+# node/проект
+node_modules/
+dist/
+build/
+coverage/
+*.log
+
+# IDE/OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
